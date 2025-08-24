@@ -1,0 +1,12 @@
+version: '3'
+services:
+  n8n:
+    build: ../docker  # Ruta al Dockerfile
+    image: custom-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      - "../proyecto/p:/data"  # Ruta relativa desde docker-compose.yml
+    environment:
+      - NODE_OPTIONS=--require /usr/local/lib/node_modules/axios
